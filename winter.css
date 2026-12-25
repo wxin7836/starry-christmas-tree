@@ -1,0 +1,184 @@
+@font-face {
+  font-family: Pinyon;
+  src: url(pinyon.ttf) format("truetype");
+  font-display: swap;
+}
+* { box-sizing: border-box }
+[hidden], .symbols { display: none !important }
+:root {
+  --gold: #ffdf99;
+  --cream: #fff3d6;
+  --red: #971d25;
+  --serif: "Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;
+  --head: max(env(safe-area-inset-top),clamp(16px,4vh,42px));
+  --foot: max(15px,env(safe-area-inset-bottom));
+  color: var(--cream);
+  background: #021029;
+  font: 16px var(--serif);
+}
+body, h1,h2,p { margin: 0 }
+body { overflow: hidden }
+svg { width: 1.3em; height: 1.3em; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill:none }
+button {
+  cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+  font: inherit; font-weight:600; color:inherit; letter-spacing:.12em;
+  border-radius:40px; background:#061835aa; border:1px solid #ffe4b373;
+  height:44px; padding:0 20px; transition:transform .2s, background-color .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+@media (hover:hover) { button:hover {transform:translateY(-2px);background-color:#284367} }
+button:active {transform:scale(.96)}
+button:disabled {cursor:default}
+#scene {height:100vh; height:100dvh; width:100%; position:relative; overflow:hidden; isolation:isolate}
+picture, #snow, #scene::before {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+picture { z-index:-3; background:#021027 }
+picture img { position:absolute; height:100%; width:clamp(100%,145vh,127%); left:68%; transform:translateX(-68%) }
+picture::after {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse 36% 48% at 29% 53%,#00112d66,transparent);
+}
+#scene::before {content:""; z-index:-2; background:#010c23; opacity:0; transition: opacity .65s}
+#scene.reading::before {opacity:.54}
+#snow {z-index:-1}
+header {
+  display:flex; justify-content:space-between; align-items:center; position:absolute;
+  top:var(--head); left:max(4.5%,env(safe-area-inset-left)); right:max(4.5%,env(safe-area-inset-right)); z-index:2;
+}
+.brand,.tools { display:flex; align-items:center; gap:14px }
+.brand {font-size:20px; font-weight:600; letter-spacing:.2em; text-shadow:0 2px 6px #000}
+.brand svg {color:var(--gold); width:34px; height:34px; stroke-width:1.35}
+.tools {font-size:15px}
+.round { width:44px; padding:0; position:relative }
+.round[aria-pressed="false"]::after { content:""; position:absolute; width:22px; height:1.5px; transform:rotate(48deg); background:currentColor; box-shadow:0 1px 1px #071a36 }
+.round[aria-pressed="true"] { color:var(--gold); border-color:var(--gold) }
+#cover {
+  position:absolute; left:29%; top:47%; width:54%; text-align:center;
+  transform:translate(-50%,-50%); transition:opacity .5s, translate .65s;
+}
+#cover.away {opacity:0; translate:0 -18px; pointer-events:none}
+.dedication {display:flex; justify-content:center; align-items:center; gap:20px; color:var(--gold)}
+#recipient {
+  font:normal clamp(14px,1.22vw,22px) Georgia,var(--serif); letter-spacing:.22em;
+  text-transform:uppercase; overflow-wrap:anywhere; max-width:68%; text-shadow:0 2px 6px #000;
+}
+.dedication i { width:clamp(30px,5vw,86px); height:1px; background:linear-gradient(90deg,transparent,#ffd68d); position:relative }
+.dedication i::after {content:"✦"; position:absolute; right:-6px; top:0; transform:translateY(-53%); font:16px Georgia; text-shadow:0 0 12px #efb35e }
+.dedication i:last-child { transform:rotate(180deg) }
+h1 {
+  font:400 min(10.3vw,16.6vh)/.93 Pinyon,"Times New Roman",serif;
+  color:#ffedc4; margin:.24em 0 .18em; padding-right:.06em;
+  text-shadow:0 0 .14em #ffbb5e5e,0 4px 16px #000a;
+}
+h1 span {display:block}
+h1 span:first-child {font-size:.91em; margin-right:.13em}
+#cover p {font-size:clamp(15px,min(1.52vw,2.8vh),25px); letter-spacing:.24em; text-shadow:0 1px 4px #000,0 1px 14px #001530}
+.primary {
+  height:clamp(52px,7.3vh,68px); padding:0 32px; font-size:clamp(17px,1.4vw,22px); gap:.8em;
+  letter-spacing:.18em; color:#fff1c9; border:1px solid #ffdfa4;
+  background:linear-gradient(170deg,#c63838,#99111f 65%,#780f1b);
+  box-shadow:inset 0 0 0 3px #841720,inset 0 0 0 4px #efbc747d,0 5px 20px #06091878,0 0 24px #ffd88a29;
+}
+.primary svg {color:#ffe2a3}
+.arrow {width:1.05em}
+#open {margin-top:clamp(24px,5.8vh,68px)}
+#letter,#result {
+  position:absolute; inset:calc(var(--head) + 54px) 0 var(--foot); margin:auto; display:flex;
+  align-items:center; justify-content:center; flex-direction:column; gap:24px; outline:none;
+}
+#letter,#prize,#reel {animation:unfold .7s cubic-bezier(.2,.8,.25,1) both}
+@keyframes unfold {from {opacity:0; transform:translateY(28px) scale(.94)} to {opacity:1; transform:none}}
+.paper,dialog {
+  color:#422921; background:linear-gradient(112deg,#fcf3dd,#fffaea 54%,#f3e2be);
+  box-shadow:0 14px 46px #0006, inset 0 0 32px #ad671b18;
+  border:1px solid #d9b87b; border-radius:5px;
+}
+.paper {
+  position:relative; width:min(89%,535px); padding:42px 48px; flex:0 1 auto; overflow:auto;
+  outline:1px solid #bb8a5099; outline-offset:-11px;
+}
+.paper h2 {font:normal clamp(28px,8vw,49px)/1.4 Pinyon,serif; color:var(--red); margin:0 0 20px}
+.postmark {position:absolute; right:24px; top:20px; color:#ab382f; opacity:.78; transform:rotate(16deg)}
+.postmark svg {width:80px; height:80px}
+.postmark text {fill:currentColor; stroke:none; font:bold 11px Georgia; letter-spacing:2px}
+#salutation,#message,#signature {overflow-wrap:anywhere; white-space:pre-wrap; font-size:clamp(16px,2.1vh,20px); line-height:1.95}
+#message {margin:16px 0}
+#signature {text-align:right; color:#762523}
+.seal {text-align:center; margin:14px auto 0; color:#a32d25; font:28px Georgia}
+#draw {flex:none}
+#prize {width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px}
+#ticket {display:block; min-height:0; max-height:calc(100% - 84px); max-width:min(92%,484px); object-fit:contain; filter:drop-shadow(0 8px 15px #0004)}
+.actions,.choices {display:flex; align-items:center; justify-content:center; gap:14px; flex:none}
+.actions button,.choices button {font-size:16px; height:48px; letter-spacing:.08em; padding:0 22px}
+#tip:empty,#notice:empty {display:none}
+#tip {font:14px sans-serif; text-shadow:0 1px 4px black}
+#reel {text-align:center; letter-spacing:.2em; text-shadow:0 3px 10px #000; color:var(--gold)}
+#rolling {display:block; font-size:clamp(30px,7vw,58px); color:var(--cream); margin-top:24px}
+dialog {width:min(92%,440px); max-height:90dvh; padding:32px; border-radius:12px}
+dialog::backdrop {background:#01091bba}
+#closeEditor {position:absolute; top:12px; right:12px; padding:0; width:44px; background:none; border:none}
+form {display:grid; gap:15px}
+form h2 {color:var(--red); font-size:23px; letter-spacing:.08em}
+label {display:grid; gap:6px; font-weight:bold}
+textarea,input {font-family:inherit; font-size:16px; line-height:1.5; color:#39261c; border:1px solid #ba965d99; border-radius:6px; width:100%; padding:9px; background:#fffdf6}
+textarea {resize:vertical}
+.choices {justify-content:space-between}
+#preview {background:none; border-color:#a57b48}
+output {text-align:center;color:#8d1a21}
+@media (min-aspect-ratio:2/1) {
+  picture img {width:195vh; left:auto; right:0; transform:none; mask-image:linear-gradient(90deg,transparent,#000 18%)}
+}
+@media (max-aspect-ratio:9/10) {
+  :root {--head:max(14px,env(safe-area-inset-top))}
+  picture img {width:max(100%,51.4dvh); left:50%; transform:translateX(-50%)}
+  picture::after {background:linear-gradient(transparent 80%,#000d25a8)}
+  #cover {inset:0; width:auto; transform:none; padding-top:max(calc(var(--head) + 50px),10.5dvh)}
+  h1 {font-size:min(18vw,9.4dvh); margin:.19em auto .12em; line-height:.91}
+  #recipient {font-size:clamp(11px,1.6dvh,17px); max-width:67%}
+  .dedication {gap:15px}
+  #cover p {font-size:clamp(13px,1.9dvh,21px); letter-spacing:.16em}
+  #open {position:absolute; bottom:max(5.3%,calc(var(--foot) + 10px)); left:50%; translate:-50% 0; white-space:nowrap; margin:0}
+}
+@media (max-width:720px),(max-height:530px) {
+  .brand {font-size:16px; gap:8px}
+  .brand svg {width:27px; height:27px}
+  .tools {gap:8px; font-size:14px}
+  .tools button {height:39px; padding:0 13px}
+  .tools .round {width:39px; padding:0}
+  .paper {padding:30px 25px}
+  .postmark svg {width:54px; height:54px}
+  .postmark {right:16px; top:18px}
+  .actions button,.choices button {font-size:15px; padding:0 16px}
+  dialog {padding:26px 20px}
+  #letter {gap:15px}
+  #prize {gap:12px}
+}
+@media (max-height:530px) and (orientation:landscape) {
+  :root {--head:8px; --foot:8px}
+  #cover {top:54%}
+  #recipient {font-size:11px}
+  h1 {font-size:15.6dvh; margin:.12em auto}
+  #cover p {font-size:13px}
+  #open {height:42px; margin-top:4vh; font-size:15px; padding:0 22px}
+  #letter,#prize {flex-direction:row; padding:0 4vw}
+  .paper {max-height:100%; width:60%; flex:none}
+  #ticket {max-height:100%; max-width:54%}
+  .actions {flex-direction:column}
+  #tip {max-width:15vw}
+}
+@media (max-height:735px) {
+  #message {margin:8px 0}
+  .paper h2 {margin-bottom:10px}
+  #salutation,#message,#signature {line-height:1.6}
+  .seal {margin-top:5px}
+}
+@media (max-aspect-ratio:9/10) and (max-height:680px) {
+  #cover:has(.long) h1 {font-size:7dvh}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before {animation:none!important; transition:none!important}
+}
+
+#recipient.long {font-size:clamp(11px,1.6vh,16px);letter-spacing:.07em}
