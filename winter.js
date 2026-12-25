@@ -10,7 +10,14 @@ const card = {
   wish: (params.get('wish')?.trim() || defaults.wish).slice(0,180),
   from: (params.get('from') ?? defaults.from).trim().slice(0,24)
 }
-const prizes = ['吃一次饭','喝一杯奶茶','喝一杯咖啡','吃一顿火锅','吃一块蛋糕','吃一顿烧烤']
+const prizes = [
+  '吃一次饭', '吃一顿火锅', '吃一顿烧烤', '吃一顿烤肉', '吃一顿自助餐',
+  '吃一碗牛肉面', '吃一碗麻辣烫', '吃一笼小笼包', '吃一份炸鸡', '吃一顿宵夜',
+  '喝一杯奶茶', '喝一杯咖啡', '喝一杯热可可', '喝一杯鲜榨果汁', '喝一杯柠檬茶',
+  '吃一块蛋糕', '吃一个冰淇淋', '吃一串糖葫芦', '吃一份双皮奶', '吃一个烤红薯',
+  '吃一袋糖炒栗子', '吃一盒蛋挞', '吃一份章鱼小丸子', '吃一根烤肠', '吃一碗酒酿圆子',
+  '看一场电影', '唱一次歌', '打一次保龄球', '玩一次剧本杀', '逛一次海洋馆'
+]
 const song = get('song')
 const editor = get('editor')
 let muted = false
@@ -74,10 +81,6 @@ get('open').onclick = () => {
   },winterLights.reduced.matches ? 0 : 1430)
 }
 function finishDraw(){
-  if(!result) {
-    result = prizes[Math.floor(Math.random()*prizes.length)]
-    serial = String(Math.floor(Math.random()*1000000)).padStart(6,'0')
-  }
   get('ticket').alt = card.to+' 的圣诞特别礼品券，免费请汪鑫'+result+'。费用由持券人承担，汪鑫负责准时赴约。'
   get('ticket').src = makeTicket(card.to,result,serial)
   get('reel').hidden = true
@@ -95,14 +98,25 @@ get('draw').onclick = ()=>{
   get('prize').hidden = true
   get('reel').hidden = false
   show('result')
-  if(winterLights.reduced.matches || result) return finishDraw()
-  const options = ['双人晚餐','珍珠奶茶','手冲咖啡','冬日火锅','草莓蛋糕','炭火烧烤']
+  if(result) return finishDraw()
+  result = prizes[Math.floor(Math.random()*prizes.length)]
+  serial = String(Math.floor(Math.random()*1000000)).padStart(6,'0')
+  if(winterLights.reduced.matches) return finishDraw()
+
+  // Sample without replacement and reveal the winning item only on the last beat.
+  const remaining = prizes.filter(prize => prize !== result)
+  const sequence = []
+  while(remaining.length && sequence.length < 14) {
+    const index = Math.floor(Math.random()*remaining.length)
+    sequence.push(remaining.splice(index,1)[0])
+  }
+  sequence.push(result)
   let step = 0
   function roll(){
-    get('rolling').textContent = options[step%options.length]
+    get('rolling').textContent = sequence[step]
     step++
-    if(step<15) setTimeout(roll,55+step*step*.96)
-    else setTimeout(finishDraw,240)
+    if(step < sequence.length) setTimeout(roll,55+step*step*.96)
+    else setTimeout(finishDraw,530)
   }
   roll()
 }
